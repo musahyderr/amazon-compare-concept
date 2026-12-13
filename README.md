@@ -31,6 +31,8 @@ Research behind this concept ([full report](reports/Shopper%20problems%20and%20b
 |---|---|---|
 | ![Search](docs/screenshots/02-search.png) | ![Seller check](docs/screenshots/03-seller-check.png) | ![These go together](docs/screenshots/04-goes-together.png) |
 
+**Why it's better than other compare tools:** see [docs/why-this-is-better.md](docs/why-this-is-better.md). It walks through six real shopper traps, what each tool catches, live links that prove each one, and what is still unproven.
+
 ## Run it
 
 Needs Python 3 (no installs, no build step).

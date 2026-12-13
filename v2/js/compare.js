@@ -58,15 +58,25 @@
     if (p.condition !== 'New') sell.push(p.condition);
     return [...sell, ...w];
   }
+  // Flags serious enough that we won't praise or recommend an item without saying so.
+  const SERIOUS = /Frequently returned|Low rating|not brand-authorised|Not returnable|Renewed/;
+  const seriousFlags = (p) => flagsFor(p).filter((f) => SERIOUS.test(f));
 
   function pick(list) {
     if (isComputing(list)) {
       // Value is judged on the price this shopper would actually pay.
       const r = S.rankFit(list.map((p) => ({ ...p, price: priceOf(p) })), 'everyday', 0).map((x) => ({ p: C.byId(x.laptop.id), score: x.score }));
-      return { p: r[0].p, score: r[0].score, ranked: r };
+      return safest(r);
     }
     const r = [...list].sort((a, b) => S.trustRating(b) - S.trustRating(a) || priceOf(a) - priceOf(b));
-    return { p: r[0], score: null, ranked: r.map((p) => ({ p, score: null })) };
+    return safest(r.map((p) => ({ p, score: null })));
+  }
+  // Never recommend an item we also warn about while a clean one exists.
+  // If every item has a serious flag, pick the best but say what to check.
+  function safest(ranked) {
+    const clean = ranked.filter((x) => !seriousFlags(x.p).length);
+    const top = clean[0] || ranked[0];
+    return { p: top.p, score: top.score, ranked: [top, ...ranked.filter((x) => x !== top)], caution: clean.length ? [] : seriousFlags(top.p) };
   }
 
   function reasonsFor(p, list) {
@@ -80,7 +90,7 @@
     const map = new Map(list.map((p) => [p.id, []]));
     if (list.length < 2) return map;
     // A praise badge never goes to an item the page also warns about: that would contradict the verdict.
-    const serious = (p) => flagsFor(p).some((f) => /Frequently returned|Low rating|not brand-authorised|Not returnable|Renewed/.test(f));
+    const serious = (p) => seriousFlags(p).length > 0;
     const top = (fn, label, dir = 'max') => {
       const vals = list.map(fn), t = dir === 'max' ? Math.max(...vals) : Math.min(...vals);
       const idx = vals.map((v, i) => (v === t ? i : -1)).filter((i) => i >= 0);
@@ -104,16 +114,20 @@
 
   function verdict(list) {
     const pk = pick(list), p = pk.p;
-    const weak = pk.score !== null && pk.score < 45;
+    const caution = pk.caution.length > 0;
+    const weak = caution || (pk.score !== null && pk.score < 45);
+    const mine = new Set(flagsFor(p));
     const others = pk.ranked.filter((x) => x.p !== p).map((x) => {
-      const why = flagsFor(x.p)[0] || (x.score !== null ? `lower overall score (${x.score} vs ${pk.score})` : 'lower trusted rating');
+      // Explain with a flaw the pick doesn't share; otherwise compare scores.
+      const own = flagsFor(x.p).filter((f) => !mine.has(f));
+      const why = own[0] || (x.score !== null && x.score !== pk.score ? `lower overall score (${x.score} vs ${pk.score})` : 'lower trusted rating');
       return `<span><b>${esc(name(x.p))}</b>: ${esc(why[0].toLowerCase() + why.slice(1))}</span>`;
     });
     return `<section class="verdict2 ${weak ? 'weak' : ''}">
       <a class="v-img" href="product.html?id=${p.id}">${img(p, 104)}</a>
-      <div class="v-main"><div class="v-kicker">${weak ? 'No clear winner · if you must choose' : 'Our pick for most people'}</div>
+      <div class="v-main"><div class="v-kicker">${caution ? 'No safe pick · best of these, but check first' : weak ? 'No clear winner · if you must choose' : 'Our pick for most people'}</div>
         <h2><a href="product.html?id=${p.id}">${esc(name(p))}</a> <span class="v-price">₹${fmt(priceOf(p))}${paying() ? ' for you' : ''}</span></h2>
-        <div class="v-why">${reasonsFor(p, list).map((r) => `<span>${esc(r)}</span>`).join('')}</div>
+        <div class="v-why">${reasonsFor(p, list).map((r) => `<span>${esc(r)}</span>`).join('')}${pk.caution.map((f) => `<span class="v-flag">Check: ${esc(f.toLowerCase())}</span>`).join('')}</div>
         ${others.length ? `<div class="v-not">Not picked: ${others.join('<span class="dot">·</span>')}</div>` : ''}</div>
       <div class="v-acts"><button class="btn-y" data-cart="${p.id}">Add to cart</button>
         <button class="btn-ai" data-askai>${T.ICONS.ai} Ask AI</button></div></section>`;
@@ -123,7 +137,7 @@
     const bmap = badges(list), pk = pick(list).p;
     return `<tr><th class="lab">${list.length < T.MAX ? `<select class="ph-add" data-addsel aria-label="Add an item"><option value="">+ Add an item</option>${T.similar(list[0], list.map((p) => p.id), 6).map((q) => `<option value="${q.id}">${esc(name(q))} · ₹${fmt(q.price)}</option>`).join('')}</select>` : ''}</th>
       ${list.map((p) => {
-        const tags = [...(p === pk ? ['Our pick'] : []), ...bmap.get(p.id)];
+        const tags = [...(p === pk && !pick(list).caution.length ? ['Our pick'] : []), ...bmap.get(p.id)];
         const flags = flagsFor(p);
         return `<td class="phead2">
           <div class="ph"><a href="product.html?id=${p.id}">${img(p, 60)}</a><div class="ph-t">

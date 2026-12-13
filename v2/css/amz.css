@@ -332,3 +332,5 @@ body.drawer-open .cwrap { margin-right: 400px; }
 .ybig { font-size: 22px; font-weight: 700; }
 .sellbox { border-top: 1px solid var(--line2); margin-top: 10px; padding-top: 8px; font-size: 13px; display: grid; gap: 4px; }
 .sellbox .warn { color: #7a4b00; background: var(--warn-bg); border: 1px solid var(--warn-b); border-radius: 6px; padding: 4px 8px; }
+
+.v-why .v-flag { background: var(--warn-bg); color: #7a4b00; border: 1px solid var(--warn-b); }
