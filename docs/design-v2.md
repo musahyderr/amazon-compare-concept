@@ -80,7 +80,7 @@ computes its answers from the data; nothing is pre-written per question.
   - It shows mention counts and real quotes.
   - It flags suspicious patterns: few reviews, all on the same day, a low share of verified purchases.
   - It also flags where owners disagree with the specs.
-- **C. Your day on it:** type a routine ("college 9–4, 2h coding, Netflix at night").
+- **C. Your day on it (removed from the page, 14 Dec 2026; the simulator code and tests are kept):** type a routine ("college 9–4, 2h coding, Netflix at night").
   - The AI parses it into activities.
   - It simulates each laptop through the day: battery drain hour by hour, where it would lag, and how much your bag weighs with the charger.
   - Everything is labelled as an estimate.
@@ -105,7 +105,7 @@ computes its answers from the data; nothing is pre-written per question.
 
 ## 5b. Page layout (after the shopper walkthrough)
 
-Top to bottom: title → **verdict** ("Our pick for most people", or "No clear winner" when the best score is weak) with 3 reasons, why the others weren't picked, Add to cart, "Will it last my day?" and Ask AI → tabs → a **compact pinned header** (image, short name, stars, price, badges such as Our pick / Best value / Fastest / Most trusted, red flags in amber) → **Key differences** (6 rows) → **All specs** (closed by default) → **What owners say** (the 3 topics that differ most).
+Top to bottom: title → **verdict** ("Our pick for most people", or "No clear winner" when the best score is weak) with 3 reasons, why the others weren't picked, Add to cart and Ask AI → tabs → a **compact pinned header** (image, short name, stars, price, badges such as Our pick / Best value / Fastest / Most trusted, red flags in amber) → **Key differences** (6 rows) → **All specs** (closed by default) → **What owners say** (the 3 topics that differ most).
 
 Why: counting spec wins ("HP is better on 7 of 10") pointed shoppers at a 2.8★, often-returned laptop. The pick now uses an everyday score in which the trusted rating carries 35%. Rows nobody uses (discount, customer rating, cores, performance score) are hidden from the table; the AI can still use them. Delivery date and stock were added because they decide many purchases.
 

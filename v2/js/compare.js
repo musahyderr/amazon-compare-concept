@@ -116,7 +116,6 @@
         <div class="v-why">${reasonsFor(p, list).map((r) => `<span>${esc(r)}</span>`).join('')}</div>
         ${others.length ? `<div class="v-not">Not picked: ${others.join('<span class="dot">·</span>')}</div>` : ''}</div>
       <div class="v-acts"><button class="btn-y" data-cart="${p.id}">Add to cart</button>
-        ${isComputing(list) ? '<button class="btn-w" data-tab="day">Will it last my day?</button>' : ''}
         <button class="btn-ai" data-askai>${T.ICONS.ai} Ask AI</button></div></section>`;
   }
 
@@ -221,20 +220,16 @@
       return;
     }
     if (C.relation(list) === 'bundle') { root.innerHTML = notes(list) + bundle(list); return; }
-    const computing = isComputing(list);
-    if (st.tab === 'day' && !computing) st.tab = 'compare';
     const catLabel = C.labelFor(list);
     root.innerHTML = `<div style="margin:6px 0"><a href="index.html?k=${list[0].category}">‹ Back to results</a></div>
       <div class="chead"><h1>Compare ${esc(catLabel)}</h1><button class="btn-w" data-copy>${T.ICONS.link} Copy link</button></div>
       ${notes(list)}${verdict(list)}${T.payBar(list)}
       <div class="ctabs" role="tablist"><button data-tab="compare" class="${st.tab === 'compare' ? 'on' : ''}">Compare</button>
-        <button data-tab="owners" class="${st.tab === 'owners' ? 'on' : ''}">Review analysis<span class="ai">AI</span></button>
-        ${computing ? `<button data-tab="day" class="${st.tab === 'day' ? 'on' : ''}">Your day on it<span class="ai">AI</span></button>` : ''}</div>
+        <button data-tab="owners" class="${st.tab === 'owners' ? 'on' : ''}">Review analysis<span class="ai">AI</span></button></div>
       <div id="tabBody"></div>`;
     const tb = $('#tabBody', root);
     if (st.tab === 'compare') tb.innerHTML = compareTab(list);
-    else if (st.tab === 'owners') window.AIUI.owners(tb, list);
-    else window.AIUI.day(tb, list);
+    else window.AIUI.owners(tb, list);
   }
 
   function onClick(e) {

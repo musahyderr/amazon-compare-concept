@@ -24,7 +24,6 @@ Research behind this concept ([full report](reports/Shopper%20problems%20and%20b
 | **Seller & warranty check** | Brand-authorised seller? Warranty from brand or seller? Replacement only, refund, or not returnable? Renewed? Problems show as amber flags. |
 | **AI assistant** | Answers from the page's own data only, and lights up the table rows it used. Says "not listed" instead of guessing. |
 | **Review analysis** | Flags thin or suspicious ratings (3 reviews on one day, mostly unverified) and recurring complaints (e.g. "dim screen"). |
-| **Your day on it** | Describe your day; see battery left and how smooth each laptop would feel. |
 | **Edge cases** | Fridge vs laptop is refused; laptop vs tablet compares shared rows; versions of one model show only differences; max 3 items; price drops since you added; sponsored items labelled. |
 | **These go together** | A PS5 and a controller aren't alternatives: you see compatibility, the total price, and "Compare controllers" instead of a spec table. |
 
@@ -62,7 +61,7 @@ Plain HTML, CSS and JavaScript. The logic modules run in both the browser and No
 | `v2/js/rows.js` | Every comparison row: how to read it, which value is better, plain-language tips |
 | `v2/js/offers.js` | Real-price maths: coupon → exchange → card offer → GST on EMI interest → cashback |
 | `js/score.js` | Trusted rating (Bayesian), fit scores, warnings |
-| `v2/js/ai.js` | Rule-based assistant, review analysis, day simulator. In production this would be the store's own AI assistant, grounded on the same data |
+| `v2/js/ai.js` | Rule-based assistant and review analysis. In production this would be the store's own AI assistant, grounded on the same data |
 | `v2/js/compare.js` | The compare page |
 
 The earlier prototypes (spec duel, fit score, value map, combined) are kept at the root for the design story. The thinking is in [docs/design-v2.md](docs/design-v2.md), and the mistakes and fixes are in [docs/LESSONS.md](docs/LESSONS.md).
