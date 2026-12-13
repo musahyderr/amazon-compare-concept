@@ -12,6 +12,13 @@
   const priceOf = (p) => (paying() ? R.your(p).final : p.price);
 
   function init() {
+    // A shared link can carry the payment choice: &pay=hdfc,working,nc6 (card, exchange, EMI).
+    const payParam = new URLSearchParams(location.search).get('pay');
+    if (payParam) {
+      const [bank, exchange, emi] = payParam.split(',');
+      const ok = (v, set) => (v && set[v] ? v : 'none');
+      T.setPay({ bank: ok(bank, window.OFFERS.BANKS), exchange: ok(exchange, window.OFFERS.EXCHANGE), emi: ok(emi, window.OFFERS.EMI) });
+    }
     R.setPay(T.pay());
     const params = new URLSearchParams(location.search);
     const raw = (params.get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -72,10 +79,12 @@
   function badges(list) {
     const map = new Map(list.map((p) => [p.id, []]));
     if (list.length < 2) return map;
+    // A praise badge never goes to an item the page also warns about: that would contradict the verdict.
+    const serious = (p) => flagsFor(p).some((f) => /Frequently returned|Low rating|not brand-authorised|Not returnable|Renewed/.test(f));
     const top = (fn, label, dir = 'max') => {
       const vals = list.map(fn), t = dir === 'max' ? Math.max(...vals) : Math.min(...vals);
       const idx = vals.map((v, i) => (v === t ? i : -1)).filter((i) => i >= 0);
-      if (idx.length === 1) map.get(list[idx[0]].id).push(label);
+      if (idx.length === 1 && !serious(list[idx[0]])) map.get(list[idx[0]].id).push(label);
     };
     if (isComputing(list)) { top((p) => S.valueDim({ ...p, price: priceOf(p) }), 'Best value'); top((p) => S.dims(p).performance, 'Fastest'); }
     else top(priceOf, 'Lowest price', 'min');
