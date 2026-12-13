@@ -1,1 +1,6 @@
-{ "version": "0.0.1", "configurations": [ { "name": "compare", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5180"], "port": 5180, "autoPort": false } ] }
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "compare", "runtimeExecutable": "python", "runtimeArgs": ["serve.py", "5180"], "port": 5180, "autoPort": false }
+  ]
+}
