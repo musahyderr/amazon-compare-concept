@@ -47,12 +47,12 @@ Then open <http://localhost:5180/> and choose **Final version**. Good starting l
 - The same, with your price turned on: <http://localhost:5180/v2/compare.html?ids=acer-a3,hp-15,len-slim3&pay=hdfc,working,nc6>
 - PS5 + controller: <http://localhost:5180/v2/compare.html?ids=ps5-disc,xbox-x,dualsense>
 
-**Photos (optional):** drop product photos into `v2/img/` named after the product id (for example `ps5-disc.jpg`) and reload. They replace the drawings everywhere. The folder is kept out of git because the photos belong to the brands. The list of names is in `v2/img/README.md`. Every product also links to a real Amazon.in search for that model.
+**Pictures:** every product has its own detailed drawing (v2/js/art.js), no photos needed. **Photos (optional):** drop product photos into `v2/img/` named after the product id (for example `ps5-disc.jpg`) and reload. They replace the drawings everywhere. The folder is kept out of git because the photos belong to the brands. The list of names is in `v2/img/README.md`. Every product also links to a real Amazon.in search for that model.
 
 Tests (Node 18+):
 
 ```
-node --test tests/score.test.js tests/ai.test.js tests/offers.test.js
+node --test tests/score.test.js tests/ai.test.js tests/offers.test.js tests/art.test.js
 ```
 
 ## How it's built

@@ -26,6 +26,7 @@
   }
 
   function drawing(p, w = 200) {
+    if (window.ART) { const a = window.ART.render(p, w); if (a) return a; }
     const g = 'g' + p.id.replace(/\W/g, '');
     const grad = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.color}"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>`;
     if (p.category === 'fridge') {
