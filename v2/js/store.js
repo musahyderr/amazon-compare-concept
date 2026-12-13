@@ -16,7 +16,16 @@
   };
 
   // ---------- images ----------
+  // Product picture: a real photo from img/<id>.jpg (or .png) when present, else the drawing.
+  // Photos are kept out of git (they belong to the brands); drop your own in v2/img/.
   function img(p, w = 200) {
+    const h = Math.round(w * (p.category === 'fridge' ? 1.1 : 0.75));
+    const file = (window.PHOTOS || {})[p.id];
+    if (!file) return drawing(p, w);
+    return `<span class="pimg" style="width:${w}px;height:${h}px"><img src="img/${encodeURIComponent(file)}" alt="${esc(name(p))}" loading="lazy"></span>`;
+  }
+
+  function drawing(p, w = 200) {
     const g = 'g' + p.id.replace(/\W/g, '');
     const grad = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.color}"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>`;
     if (p.category === 'fridge') {
@@ -182,5 +191,7 @@
       ${sel('bank', O.BANKS)}${ex ? sel('exchange', O.EXCHANGE) : ''}${sel('emi', O.EMI)}<span class="sample">Sample offers</span></div>`;
   }
 
-  window.STORE = { pay, setPay, payBar, ICONS, $, esc, fmt, name, img, stars, price, ratingLine, header, toast, modal, addToCart, add, remove, replace, toggle, has, ids, tray, state, similar, compareUrl, renderTray, explainBar, MAX, setActive };
+  const amzLink = (p, label = 'See this on Amazon.in') => `<a class="amzlink" href="${window.CATALOG.amazonUrl(p)}" target="_blank" rel="noopener">${label} ↗</a>`;
+
+  window.STORE = { amzLink, pay, setPay, payBar, ICONS, $, esc, fmt, name, img, stars, price, ratingLine, header, toast, modal, addToCart, add, remove, replace, toggle, has, ids, tray, state, similar, compareUrl, renderTray, explainBar, MAX, setActive };
 })();

@@ -11,3 +11,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 node_modules/
+
+# product photos belong to the brands; keep them local
+v2/img/*
+!v2/img/README.md

@@ -110,7 +110,7 @@
       const sim = T.similar(p, [], 4);
       main.innerHTML = `<div class="crumbs">Electronics › ${p.category === 'fridge' ? 'Home Appliances' : C.groupOf(p) === 'gaming' ? 'Video Games' : 'Computers &amp; Accessories'} › ${C.CAT_LABEL[p.category]}</div>
         <div class="pdp"><div class="gal">${img(p, 360)}</div>
-          <div><h1>${esc(p.title)}</h1><a href="#">Visit the ${esc(p.brand)} Store</a>
+          <div><h1>${esc(p.title)}</h1><a href="#">Visit the ${esc(p.brand)} Store</a> · ${T.amzLink(p, 'See the real listings on Amazon.in')}
             <div style="margin:4px 0">${ratingLine(p)}</div><div class="muted small">${p.bought} bought in past month</div>
             ${p.returnsHigh ? '<div style="margin-top:6px"><span class="badge-ret">Frequently returned item</span></div>' : ''}<hr>
             <div><span class="off">-${off}%</span>${price(p.price)}</div><div class="mrp">M.R.P.:<s>₹${fmt(p.mrp)}</s></div><div class="small">Inclusive of all taxes</div><hr>

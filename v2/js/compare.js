@@ -142,7 +142,7 @@
         return `<td class="phead2">
           <div class="ph"><a href="product.html?id=${p.id}">${img(p, 60)}</a><div class="ph-t">
             ${p.sponsored ? '<div class="sponsored">Sponsored</div>' : ''}
-            <a class="ph-n" href="product.html?id=${p.id}" title="${esc(p.title)}">${esc(name(p))}</a>
+            <a class="ph-n" href="product.html?id=${p.id}" title="${esc(p.title)}">${esc(name(p))}</a>${T.amzLink(p, 'On Amazon.in')}
             <div class="small">${stars(p.rating)} <span class="muted">${fmt(p.reviews)}</span></div>
             <div class="ph-p">₹${fmt(priceOf(p))}${paying() && priceOf(p) !== p.price ? ` <s class="ph-list">₹${fmt(p.price)}</s>` : ''}</div></div></div>
           ${tags.length || flags.length ? `<div class="ph-tags">${tags.map((t) => `<span class="pill ${t === 'Our pick' ? 'pick' : ''}">${t}</span>`).join('')}${flags.slice(0, 3).map((f) => `<span class="pill flag">${esc(f)}</span>`).join('')}</div>` : ''}

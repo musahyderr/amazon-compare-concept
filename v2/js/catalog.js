@@ -150,6 +150,13 @@
   const CAT_LABEL = { laptop: 'Laptops', tablet: 'Tablets', fridge: 'Refrigerators', console: 'Consoles', controller: 'Controllers' };
   const GROUP_LABEL = { computing: 'laptops & tablets', fridge: 'refrigerators', gaming: 'gaming products' };
   const isAccessory = (p) => Array.isArray(p.worksWith);
+  // Real Amazon.in search for this model. A search, not a listing link, so it stays valid as listings change.
+  const amazonQuery = (p) => {
+    const model = p.model.replace(/\s*\((20\d\d|\d+ GB)\)/, '');
+    const cpu = p.cpu && CPUS[p.cpu] ? ' ' + CPUS[p.cpu].name.replace(/^(AMD|Intel|Apple) /, '') : '';
+    return `${p.brand} ${model}${p.category === 'laptop' && p.brand !== 'Apple' ? cpu : ''}`.replace(/[()]/g, '');
+  };
+  const amazonUrl = (p) => 'https://www.amazon.in/s?k=' + encodeURIComponent(amazonQuery(p)).replace(/%20/g, '+');
   // 'bundle' when an accessory sits next to a device: they go together, they are not alternatives.
   const relation = (items) => (items.some(isAccessory) && items.some((p) => !isAccessory(p)) ? 'bundle' : 'compare');
   const deliveryDate = (p) => new Date(Date.UTC(2026, 11, 15 + p.deliveryDays)).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -235,6 +242,6 @@
   const labelFor = (items) => { const c = new Set(items.map((p) => p.category)); return c.size === 1 ? CAT_LABEL[[...c][0]].toLowerCase() : GROUP_LABEL[GROUP[items[0].category]]; };
   const groupOf = (p) => GROUP[p.category];
 
-  const api = { PRODUCTS, CPUS, GPUS, GROUP, CAT_LABEL, GROUP_LABEL, byId, groupOf, reviewsFor, labelFor, isAccessory, relation, deliveryDate };
+  const api = { PRODUCTS, CPUS, GPUS, GROUP, CAT_LABEL, GROUP_LABEL, byId, groupOf, reviewsFor, labelFor, isAccessory, relation, deliveryDate, amazonQuery, amazonUrl };
   if (isNode) module.exports = api; else root.CATALOG = api;
 })(this);
