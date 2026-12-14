@@ -75,3 +75,7 @@ The earlier prototypes (spec duel, fit score, value map, combined) are kept at t
 - **Sample data:** all of it. Real numbers would need live store data such as return rates, seller authorisation lists and live bank offers.
 - **Research gaps:** the research could not read Reddit, and several figures are self-reported by surveys or companies.
 - **Recent store changes:** the store's own assistant reportedly added side-by-side comparisons in late 2026, so this concept focuses on what it does not show: real price, seller and warranty risk, and honest listings.
+
+## Built with Claude Code
+
+This concept is built by one developer working with [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, for planning, code, tests and docs. Commits made together with Claude credit it as a co-author.
